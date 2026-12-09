@@ -1,0 +1,3 @@
+-keepclassmembers class com.lichviet.widget.weather.** { *; }
+-dontwarn okhttp3.**
+-dontwarn okio.**

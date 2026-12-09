@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lịch Việt Widget</string>
+    <string name="widget_name">Lịch Âm + Thời tiết</string>
+    <string name="widget_description">Widget lịch âm Việt Nam, đồng hồ và thời tiết – nền trong suốt</string>
+    <string name="settings_title">Cài đặt</string>
+    <string name="add_widget_guide">Cách thêm widget</string>
+    <string name="add_widget_steps">1. Nhấn giữ màn hình chính\n2. Chọn Widgets / Tiện ích\n3. Tìm \"Lịch Việt Widget\"\n4. Kéo widget 4×2 ra màn hình</string>
+    <string name="city">Thành phố</string>
+    <string name="use_location">Dùng vị trí hiện tại</string>
+    <string name="show_weather">Hiển thị thời tiết</string>
+    <string name="theme">Giao diện</string>
+    <string name="theme_auto">Tự động</string>
+    <string name="theme_light">Sáng</string>
+    <string name="theme_dark">Tối</string>
+    <string name="refresh_weather">Cập nhật thời tiết</string>
+    <string name="last_update">Cập nhật: %1$s</string>
+    <string name="version">Phiên bản %1$s</string>
+    <string name="default_city">Đà Nẵng</string>
+    <string name="humidity">Độ ẩm</string>
+    <string name="rain">Mưa</string>
+    <string name="wind">Gió</string>
+    <string name="loading">Đang tải…</string>
+    <string name="error_network">Không có mạng</string>
+    <string name="mung_1">Mùng 1</string>
+    <string name="ram">Rằm</string>
+    <string name="tet">Tết</string>
+    <string name="clock_24h">Đồng hồ 24 giờ</string>
+    <string name="show_can_chi">Hiển thị Can Chi</string>
+    <string name="transparency">Độ trong suốt</string>
+</resources>
