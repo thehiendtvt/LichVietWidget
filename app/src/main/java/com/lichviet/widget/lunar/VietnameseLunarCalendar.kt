@@ -17,7 +17,7 @@ object VietnameseLunarCalendar {
         val year: Int,
         val isLeapMonth: Boolean = false
     ) {
-                fun toDisplayString(showCanChi: Boolean = false): String {
+        fun toDisplayString(showCanChi: Boolean = false): String {
             val leap = if (isLeapMonth) " nhuận" else ""
             return "$day/${month}$leap ÂL"
         }

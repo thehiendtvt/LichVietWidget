@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Widget nằm ngang: 4 cột × 2 hàng -->
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
     android:minWidth="250dp"
     android:minHeight="110dp"
@@ -7,9 +6,9 @@
     android:targetCellHeight="2"
     android:minResizeWidth="180dp"
     android:minResizeHeight="80dp"
-    android:maxResizeWidth="400dp"
-    android:maxResizeHeight="200dp"
-    android:updatePeriodMillis="1800000"
+    android:maxResizeWidth="420dp"
+    android:maxResizeHeight="180dp"
+    android:updatePeriodMillis="0"
     android:initialLayout="@layout/widget_lich_viet_4x2"
     android:previewLayout="@layout/widget_lich_viet_4x2"
     android:resizeMode="horizontal|vertical"

@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Nền trong suốt thực sự + góc bo tròn. Launcher sẽ nhìn thấy wallpaper phía sau. -->
+<!-- Soft Light Glass style – tương thích HyperOS 4 -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="rectangle">
-    <solid android:color="#40000000" />
-    <corners android:radius="20dp" />
+    <solid android:color="#28FFFFFF" />
+    <corners android:radius="24dp" />
+    <stroke
+        android:width="0.6dp"
+        android:color="#55FFFFFF" />
 </shape>

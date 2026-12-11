@@ -143,3 +143,30 @@ Sau khi push lên GitHub → vào tab **Actions** → tải artifact `LichVietWi
 
 Mã nguồn mở cho mục đích học tập và sử dụng cá nhân.  
 Thuật toán lịch âm dựa trên công trình của Hồ Ngọc Đức.
+
+## Tối ưu trên Xiaomi HyperOS 4 (bắt buộc để hết lag)
+
+HyperOS 4 (HyperCore viết bằng Rust) quản lý widget rất chặt. Cần bật các quyền sau:
+
+### 1. Tự khởi động (Autostart)
+**Cài đặt → Ứng dụng → Quản lý ứng dụng → Lịch Việt Widget → Tự động khởi động** → Bật
+
+### 2. Không hạn chế pin
+**Cài đặt → Ứng dụng → Quản lý ứng dụng → Lịch Việt Widget → Tiết kiệm pin**  
+→ Chọn **Không hạn chế** (No restrictions)
+
+### 3. Khóa app trong đa nhiệm (khuyến nghị)
+Mở đa nhiệm → kéo xuống app Lịch Việt Widget → chạm biểu tượng khóa
+
+### 4. Sau khi cài APK mới
+1. Gỡ widget cũ khỏi màn hình chính  
+2. Gỡ app cũ (nếu có)  
+3. Cài APK mới  
+4. Bật 2 quyền ở trên  
+5. Thêm lại widget 4×2  
+
+### Ghi chú kỹ thuật HyperOS
+- Widget chạy process riêng `:widgetProvider` (chuẩn Xiaomi, giới hạn ~35MB)
+- Cập nhật khi widget hiện ra màn hình (exposure refresh)
+- Không gọi mạng trong lúc vẽ widget → giảm lag launcher
+- Nền kiểu Soft Light Glass (trong suốt nhẹ + viền mỏng)

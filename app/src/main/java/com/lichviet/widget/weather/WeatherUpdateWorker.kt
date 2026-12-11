@@ -18,13 +18,19 @@ class WeatherUpdateWorker(
 ) : CoroutineWorker(context, params) {
 
     override suspend fun doWork(): Result {
-        val prefs = AppPreferences(applicationContext)
-        val repo = WeatherRepository(applicationContext)
-        val result = repo.fetchWeather(prefs.latitude, prefs.longitude, prefs.cityName)
-        return if (result.isSuccess) {
-            LichVietWidgetProvider.updateAll(applicationContext)
-            Result.success()
-        } else {
+        return try {
+            val prefs = AppPreferences(applicationContext)
+            if (!prefs.showWeather) return Result.success()
+
+            val repo = WeatherRepository(applicationContext)
+            val result = repo.fetchWeather(prefs.latitude, prefs.longitude, prefs.cityName)
+            if (result.isSuccess) {
+                LichVietWidgetProvider.updateAll(applicationContext)
+                Result.success()
+            } else {
+                Result.retry()
+            }
+        } catch (e: Exception) {
             Result.retry()
         }
     }
@@ -37,10 +43,12 @@ class WeatherUpdateWorker(
                 .setRequiredNetworkType(NetworkType.CONNECTED)
                 .build()
 
+            // 60 phút / lần – tiết kiệm pin, giảm lag
             val request = PeriodicWorkRequestBuilder<WeatherUpdateWorker>(
-                30, TimeUnit.MINUTES
+                60, TimeUnit.MINUTES
             )
                 .setConstraints(constraints)
+                .setInitialDelay(5, TimeUnit.SECONDS)
                 .build()
 
             WorkManager.getInstance(context).enqueueUniquePeriodicWork(
