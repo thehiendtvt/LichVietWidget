@@ -17,13 +17,15 @@ object VietnameseLunarCalendar {
         val year: Int,
         val isLeapMonth: Boolean = false
     ) {
-        fun toDisplayString(showCanChi: Boolean = true): String {
+                fun toDisplayString(showCanChi: Boolean = false): String {
             val leap = if (isLeapMonth) " nhuận" else ""
-            val base = "$day/${month}$leap ÂL"
-            return if (showCanChi) {
-                val canChi = getCanChiDay(day, month, year) // approximate from solar later
-                "$base · $canChi"
-            } else base
+            return "$day/${month}$leap ÂL"
+        }
+
+        fun toDisplayStringWithCanChi(solarDay: Int, solarMonth: Int, solarYear: Int): String {
+            val leap = if (isLeapMonth) " nhuận" else ""
+            val canChi = VietnameseLunarCalendar.getCanChiDayFromSolar(solarDay, solarMonth, solarYear)
+            return "$day/${month}$leap ÂL · $canChi"
         }
     }
 
